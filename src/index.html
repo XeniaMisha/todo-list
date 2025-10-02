@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Task Manager App</title>
+    <link rel="stylesheet" href="./styles/index.css">
+    <script type="module" src="./script.js"></script>
+</head>
+
+<body>
+    <!-- Main container for the task manager -->
+    <div class="task" data-js-task>
+        <h1 class="task__heading">My Tasks</h1>
+
+        <!-- Form for adding tasks -->
+        <form class="task__form" data-js-task-form>
+            <div class="task__field field" data-js-task-field>
+                <label class="task__add-label" for="new-task">Add new task...</label>
+                <input class="task__add-input" data-js-task-add-input id="new-task" type="text" placeholder=" "
+                    autocomplete="off" required>
+                <button class="add-btn" type="submit">Add</button>
+            </div>
+        </form>
+
+        <!-- Task information section -->
+        <div class="task__info-wrapper">
+            <div class="task__info">Tasks: <span data-js-task-count>0</span></div>
+            <button class="task__delete-all-btn" data-js-task-delete-all-btn type="button">Delete All</button>
+        </div>
+
+        <!-- Task list -->
+        <ul class="task__list" data-js-task-list>
+            <li class="task__item" data-js-task-item>
+                <input class="task__checkbox-input" data-js-task-checkbox-input id="example1" type="checkbox">
+                <label class="task__checkbox-label" data-js-task-checkbox-label for="example1">Example 1</label>
+                <button class="task__delete-btn" data-js-task-delete-btn type="button" aria-label="Delete task"><svg
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6L18 18" />
+                    </svg>
+                </button>
+            </li>
+            <li class="task__item">
+                <input class="task__checkbox-input" data-js-task-checkbox-input id="example2" type="checkbox">
+                <label class="task__checkbox-label" data-js-task-checkbox-label for="example2">Example 2</label>
+                <button class="task__delete-btn" data-js-task-delete-btn type="button" aria-label="Delete task"><svg
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6L18 18" />
+                    </svg>
+                </button>
+            </li>
+        </ul>
+
+        <!-- Message area for feedback (e.g., "No tasks found") -->
+        <div class="task__message" data-js-task-message></div>
+    </div>
+</body>
+
+</html>
