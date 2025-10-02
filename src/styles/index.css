@@ -1,0 +1,10 @@
+@import './reset.css';
+@import './fonts.css';
+@import './variables.css';
+@import './globals.css';
+
+/* Components */
+@import './components/input.css';
+@import './components/button.css';
+@import './components/task.css';
+@import './components/task-item.css';

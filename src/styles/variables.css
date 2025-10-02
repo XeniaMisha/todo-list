@@ -1,0 +1,37 @@
+:root {
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --color-bg-page: linear-gradient(135deg, #FFFDF8, #F7F6F3);
+    --color-bg-card: rgba(255, 255, 255, 0.95);
+    --color-bg-input: #FEFEFA;
+
+    --color-text-primary: #1C1E21;
+    --color-text-secondary: #5F6368;
+    --color-text-placeholder: #B0B0B0;
+
+    --color-btn-bg: #FFE08B;
+    --color-btn-bg-hover: #FFD25A;
+    --color-btn-text: #1C1E21;
+    --color-btn-border: #FFE7AA;
+
+    --color-accent: #FFD25A;
+    --color-accent-hover: #FFB830;
+    --color-accent-light: #FFF9E3;
+
+    --color-completed: #81E6D9;
+    --color-attention: #FFD6D6;
+    --color-danger: #FF7A7A;
+
+    --color-border: rgba(0, 0, 0, 0.05);
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    --border: 2px solid var(--color-border);
+    --border-radius: 10px;
+
+    --transition: 0.3s ease;
+
+    --input-height: 42px;
+
+    --taskListGap: 20px;
+}
