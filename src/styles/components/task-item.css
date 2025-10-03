@@ -1,0 +1,102 @@
+.task__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background-color: var(--color-bg-card);
+    border: var(--border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    font-size: 1rem;
+    color: var(--color-text-primary);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 1);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    &.is-disappearing {
+        opacity: 0;
+        transform: translateY(-50px);
+        pointer-events: none;
+    }
+}
+
+.task__checkbox-input {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    position: relative;
+    margin: 0;
+    border: var(--border);
+    border-radius: 4px;
+
+    &:not(:checked) {
+        &::after {
+            opacity: 0;
+        }
+    }
+
+    &::after {
+        pointer-events: none;
+    }
+
+    &:checked {
+        background-color: var(--color-completed);
+        border-color: var(--color-completed);
+    }
+
+    &:checked+.task__checkbox-label {
+        text-decoration: line-through;
+        color: var(--color-text-secondary);
+    }
+
+    &:checked::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 7px;
+        width: 4px;
+        height: 8px;
+        border: solid var(--color-btn-text);
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+    }
+}
+
+.task__checkbox-label {
+    pointer-events: none;
+}
+
+.task__delete-btn {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: var(--color-danger);
+    transition: var(--transition);
+
+    svg {
+        width: 18px;
+        height: 18px;
+        pointer-events: none;
+    }
+
+    &:hover {
+        background: var(--color-danger-hover);
+        transform: scale(1.1);
+    }
+
+    &:active {
+        background: var(--color-danger);
+        color: var(--color-btn-text);
+        transform: scale(0.95);
+    }
+}
