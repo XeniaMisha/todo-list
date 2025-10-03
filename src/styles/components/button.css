@@ -1,0 +1,22 @@
+.add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    height: var(--input-height);
+    font-family: var(--font-heading);
+    background-color: var(--color-btn-bg);
+    color: var(--color-btn-text);
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+
+    &:hover {
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    &:active {
+        scale: 1.05;
+    }
+}
