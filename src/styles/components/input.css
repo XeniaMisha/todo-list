@@ -1,0 +1,33 @@
+.field {
+    position: relative;
+
+    &:has(.task__add-input:not(:placeholder-shown)) .task__add-label {
+        scale: 0.7;
+        translate: -1.6em -2.5em;
+        color: var(--color-text-primary);
+    }
+}
+
+.task__add-input {
+    width: 100%;
+    height: var(--input-height);
+    padding: 0 10px;
+    border: var(--border);
+    border-radius: var(--border-radius);
+    outline: none;
+
+    &:hover,
+    &:focus {
+        border-color: var(--color-btn-border);
+    }
+}
+
+.task__add-label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-secondary);
+    pointer-events: none;
+    transition: var(--transition);
+}
