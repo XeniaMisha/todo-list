@@ -2,22 +2,22 @@
     --font-heading: 'Montserrat', sans-serif;
     --font-body: 'Inter', sans-serif;
 
-    --color-bg-page: linear-gradient(135deg, #FFFDF8, #F7F6F3);
+    --color-bg-page: linear-gradient(135deg, #7B72E2, #CFC1A3);
     --color-bg-card: rgba(255, 255, 255, 0.95);
 
-    --color-text-primary: #1C1E21;
-    --color-text-secondary: #5F6368;
+    --color-text-primary: #0D0D0D;
+    --color-text-secondary: #4E49F2;
 
-    --color-btn-bg: #FFE08B;
-    --color-btn-text: #1C1E21;
-    --color-btn-border: #FFE7AA;
+    --color-btn-bg: #4E49F2;
+    --color-btn-text: #FFFFFF;
+    --color-btn-border: #3A37A6;
 
-    --color-completed: #81E6D9;
-    --color-attention: #FFD6D6;
-    --color-danger: #FF7A7A;
+    --color-completed: #A7D984;
+    --color-attention: #FF844B;
+    --color-danger: #F25A38;
 
-    --color-border: rgba(0, 0, 0, 0.05);
-    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --color-border: rgba(0, 0, 0, 0.1);
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 
     --border: 2px solid var(--color-border);
     --border-radius: 10px;
