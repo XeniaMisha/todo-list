@@ -52,10 +52,10 @@
         background-color: var(--color-danger);
     }
 
-    /*     &:not(.is-visible) {
+    &:not(.is-visible) {
         opacity: 0;
         visibility: hidden;
-    } */
+    }
 }
 
 .task__list,
