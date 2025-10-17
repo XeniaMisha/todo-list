@@ -10,6 +10,7 @@ const checkboxLabel = document.querySelectorAll('[data-js-task-checkbox-label]')
 const message = document.querySelector('[data-js-task-message]');
 
 let taskIdCounter = 0;
+// let tasks = [];
 
 taskForm.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -65,6 +66,10 @@ taskForm.addEventListener('submit', function (event) {
     deleteAllButton.classList.add('is-visible');
 })
 
+addInput.addEventListener('input', function () {
+    message.textContent = '';
+})
+
 deleteAllButton.addEventListener('click', function (event) {
     taskList.innerHTML = '';
     taskCount.textContent = 0;
@@ -83,6 +88,28 @@ taskList.addEventListener('click', function (event) {
             }
             taskCount.textContent = taskList.children.length;
         }, 300);
-
     };
 });
+
+/* window.addEventListener('load', () => {
+    const savedTasks = JSON.parse(localStorage.getItem('tasks') || []);
+    tasks = savedTasks;
+    savedTasks.forEach(taskText => addTaskToDom(taskText));
+})
+
+function addTaskToDom(text) {
+    const newTask = document.createElement('li');
+    newTask.classList.add('task__item');
+    newTask.setAttribute('data-js-task-item', '');
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.classList.add('task__checkbox-input');
+    checkbox.setAttribute('data-js-task-checkbox-input', '');
+
+    taskIdCounter++;
+    const uniqueId = 'task-' + taskIdCounter;
+    checkbox.id = uniqueId;
+} */
+
+
