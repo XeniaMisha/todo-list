@@ -6,7 +6,7 @@ const taskList = document.querySelector('[data-js-task-list]');
 const message = document.querySelector('[data-js-task-message]');
 
 let taskIdCounter = 0;
-// let tasks = [];
+let tasks = [];
 
 taskForm.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -86,34 +86,16 @@ taskList.addEventListener('click', function (event) {
     };
 });
 
-
-
-
-
-
-
-
-
-
-/* window.addEventListener('load', () => {
+window.addEventListener('load', () => {
     const savedTasks = JSON.parse(localStorage.getItem('tasks') || []);
     tasks = savedTasks;
-    savedTasks.forEach(taskText => addTaskToDom(taskText));
+    tasks.forEach(task => {
+        const numericId = parseInt(task.id.split('-')[1]);
+        if (numericId > taskIdCounter) taskIdCounter = numericId;
+        addTaskToDOM(task);
+    });
 })
 
-function addTaskToDom(text) {
-    const newTask = document.createElement('li');
-    newTask.classList.add('task__item');
-    newTask.setAttribute('data-js-task-item', '');
 
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.classList.add('task__checkbox-input');
-    checkbox.setAttribute('data-js-task-checkbox-input', '');
-
-    taskIdCounter++;
-    const uniqueId = 'task-' + taskIdCounter;
-    checkbox.id = uniqueId;
-} */
 
 
