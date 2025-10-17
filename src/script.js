@@ -62,7 +62,7 @@ taskForm.addEventListener('submit', function (event) {
         text,
         completed: false
     };
-    
+
     tasks.push(newTask);
     localStorage.setItem('tasks', JSON.stringify(tasks));
 
@@ -74,11 +74,13 @@ addInput.addEventListener('input', function () {
     message.textContent = '';
 })
 
-deleteAllButton.addEventListener('click', function (event) {
+deleteAllButton.addEventListener('click', function () {
     taskList.innerHTML = '';
+    tasks = [];
+    localStorage.setItem('tasks', JSON.stringify(tasks));
     taskCount.textContent = 0;
     deleteAllButton.classList.remove('is-visible');
-})
+});
 
 taskList.addEventListener('click', function (event) {
     if (event.target.closest('.task__delete-btn')) {
