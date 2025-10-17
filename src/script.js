@@ -57,9 +57,16 @@ taskForm.addEventListener('submit', function (event) {
     }
 
     taskIdCounter++;
-    const uniqueId = 'task-' + taskIdCounter;
-    checkbox.id = uniqueId;
+    const newTask = {
+        id: 'task-' + taskIdCounter,
+        text,
+        completed: false
+    };
+    
+    tasks.push(newTask);
+    localStorage.setItem('tasks', JSON.stringify(tasks));
 
+    addTaskToDOM(newTask);
     addInput.value = '';
 })
 
