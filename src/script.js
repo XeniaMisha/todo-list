@@ -8,18 +8,7 @@ const message = document.querySelector('[data-js-task-message]');
 let taskIdCounter = 0;
 let tasks = [];
 
-taskForm.addEventListener('submit', function (event) {
-    event.preventDefault();
-
-    const text = addInput.value.trim();
-    if (text === '') {
-        message.textContent = 'You need to write something';
-        setTimeout(() => {
-            message.textContent = '';
-        }, 3000);
-        return;
-    }
-
+function addTaskToDOM() {
     const newTask = document.createElement('li');
     newTask.classList.add('task__item');
     newTask.setAttribute('data-js-task-item', '');
@@ -28,16 +17,14 @@ taskForm.addEventListener('submit', function (event) {
     checkbox.type = 'checkbox';
     checkbox.classList.add('task__checkbox-input');
     checkbox.setAttribute('data-js-task-checkbox-input', '');
-
-    taskIdCounter++;
-    const uniqueId = 'task-' + taskIdCounter;
-    checkbox.id = uniqueId;
+    checkbox.id = task.id;
+    checkbox.checked = task.completed;
 
     const label = document.createElement('label');
     label.classList.add('task__checkbox-label');
     label.setAttribute('data-js-task-checkbox-label', '');
     label.setAttribute('for', checkbox.id);
-    label.textContent = text;
+    label.textContent = task.text;
 
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';
@@ -51,14 +38,29 @@ taskForm.addEventListener('submit', function (event) {
     newTask.appendChild(checkbox);
     newTask.appendChild(label);
     newTask.appendChild(deleteBtn);
-
     taskList.appendChild(newTask);
 
-    addInput.value = '';
-
     taskCount.textContent = taskList.children.length;
-
     deleteAllButton.classList.add('is-visible');
+}
+
+taskForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const text = addInput.value.trim();
+    if (text === '') {
+        message.textContent = 'You need to write something';
+        setTimeout(() => {
+            message.textContent = '';
+        }, 3000);
+        return;
+    }
+
+    taskIdCounter++;
+    const uniqueId = 'task-' + taskIdCounter;
+    checkbox.id = uniqueId;
+
+    addInput.value = '';
 })
 
 addInput.addEventListener('input', function () {
