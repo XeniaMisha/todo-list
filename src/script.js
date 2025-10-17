@@ -8,7 +8,7 @@ const message = document.querySelector('[data-js-task-message]');
 let taskIdCounter = 0;
 let tasks = [];
 
-function addTaskToDOM() {
+function addTaskToDOM(task) {
     const newTask = document.createElement('li');
     newTask.classList.add('task__item');
     newTask.setAttribute('data-js-task-item', '');
