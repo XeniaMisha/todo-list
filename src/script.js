@@ -1,12 +1,8 @@
-const task = document.querySelector('[data-js-task]');
 const taskForm = document.querySelector('[data-js-task-form]');
 const addInput = document.querySelector('[data-js-task-add-input]');
 const taskCount = document.querySelector('[data-js-task-count]');
 const deleteAllButton = document.querySelector('[data-js-task-delete-all-btn]');
 const taskList = document.querySelector('[data-js-task-list]');
-const taskItem = document.querySelectorAll('[data-js-task-item]');
-const checkboxInput = document.querySelectorAll('[data-js-task-checkbox-input]');
-const checkboxLabel = document.querySelectorAll('[data-js-task-checkbox-label]');
 const message = document.querySelector('[data-js-task-message]');
 
 let taskIdCounter = 0;
@@ -23,7 +19,6 @@ taskForm.addEventListener('submit', function (event) {
         }, 3000);
         return;
     }
-
 
     const newTask = document.createElement('li');
     newTask.classList.add('task__item');
@@ -90,6 +85,15 @@ taskList.addEventListener('click', function (event) {
         }, 300);
     };
 });
+
+
+
+
+
+
+
+
+
 
 /* window.addEventListener('load', () => {
     const savedTasks = JSON.parse(localStorage.getItem('tasks') || []);
