@@ -85,14 +85,15 @@ deleteAllButton.addEventListener('click', function () {
 taskList.addEventListener('click', function (event) {
     if (event.target.closest('.task__delete-btn')) {
         const itemToDelete = event.target.closest('li');
+        const id = itemToDelete.querySelector('input').id;
         itemToDelete.classList.add('is-disappearing');
 
         setTimeout(() => {
             taskList.removeChild(itemToDelete);
-            if (taskList.children.length === 0) {
-                deleteAllButton.classList.remove('is-visible');
-            }
+            tasks = tasks.filter(task => task.id !== id);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
             taskCount.textContent = taskList.children.length;
+            if (taskList.children.length === 0) deleteAllButton.classList.remove('is-visible');
         }, 300);
     };
 });
